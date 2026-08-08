@@ -28,7 +28,7 @@ structure, not the hashes):
 
 | Ref | SHA | Meaning |
 |-----|-----|---------|
-| `main` / `origin/main` | `c7537ba` | upstream + personalization + patch artifact |
+| `main` / `origin/main` | `7ea8755` | upstream (904bf0d) + personalization + patch + AGENTS.md. NOTE: the `draw.yml` CI auto-commits `[Draw]` render regenerations on push, so `main` gains small render-only commits automatically.
 | `upstream/main` | `904bf0d` | clean parent fork (the upstream base) |
 | `backup/personal-before-upstream-sync` | `126ec7d` | frozen copy of my **pre-sync** main (slim, board-def-removed lineage) |
 
@@ -105,6 +105,40 @@ git diff upstream/main -- config/eyelash_corne.keymap \
   `scroll_encoder` / `inc_dec_kp`) must be 0; braces balanced; all 4 layers carry
   `<&rsr_vol &rsr_trans>`.
 
+## Firmware build & flashing
+
+The keyboard is a Corne ("eyelash") on **nice!nano v2** controllers with
+**nice_view** OLED displays. Firmware is built by CI, not locally (no
+`west`/Zephyr SDK in this environment).
+
+**CI:** `.github/workflows/build.yml` reuses
+`zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3.0`. Triggers on
+push (path-filter ignores `keymap-drawer/**`) and `workflow_dispatch`. Matrix
+(`build.yaml`):
+
+- `nice_nano_v2` + `eyelash_corne_right nice_view`
+- `nice_nano_v2` + `eyelash_corne_left nice_view` — studio-rpc-usb-uart snippet;
+  artifact named `eyelash_corne_studio_left` (enables live ZMK Studio editing)
+- `nice_nano_v2` + `settings_reset`
+
+A green run uploads a single **`firmware`** artifact = zip of `.uf2` files.
+Downloads require a GitHub login; artifacts expire (~90 days).
+
+**To flash after a build/sync:**
+
+1. Download the `firmware` artifact from the latest **green** run (Actions tab).
+2. Unzip → `.uf2` files (left / right / studio_left / settings_reset).
+3. **Flash `settings_reset` to BOTH halves first** — clears stored settings,
+   important after a `west.yml` ZMK version bump. Double-tap reset → a USB drive
+   mounts → drag the `.uf2` onto it → it auto-reboots.
+4. Flash each half: double-tap reset → drag the matching `…_left` / `…_right`
+   `.uf2` onto the drive. Use the `…_studio_left` variant for the left only if
+   you want ZMK Studio over USB.
+5. Verify: encoder uses runtime-sensor-rotate (#36); personal layout intact.
+
+If a build goes red, the Actions log shows the devicetree error; fix, push,
+re-download.
+
 ## Pitfalls — DO NOT
 
 - **Do not linear-rebase `main` onto `upstream` commit-by-commit.** The two
@@ -121,3 +155,12 @@ git diff upstream/main -- config/eyelash_corne.keymap \
 - `patches/personal-customizations.patch` — the personalization overlay (committed).
 - `backup/personal-before-upstream-sync` — frozen pre-sync main (`126ec7d`).
 - This file, `AGENTS.md` — orientation.
+
+## Current state (as of 2026-08-08)
+
+- `main` synced to upstream `a741725193/zmk-new_corne` (`904bf0d`) + personalization.
+- Keymap = my layout + upstream runtime-sensor-rotate encoder (#36). Soft-off
+  keymap combo intentionally omitted (passive conf soft-off retained).
+- Built green in CI, flashed to both halves, **verified working by owner**.
+- `upstream` remote configured; `patches/personal-customizations.patch` reusable
+  for future syncs (see "Sync procedure").
