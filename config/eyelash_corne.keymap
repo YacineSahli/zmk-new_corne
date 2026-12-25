@@ -102,10 +102,10 @@
         Number {
             display-name = "NUMBER";
             bindings = <
-&trans  &kp N1           &kp N2           &kp N3           &kp N4           &kp N5                                         &mmv MOVE_UP                     &kp N6   &kp N7        &kp N8        &kp N9        &kp N0        &kp BSPC
-&trans  &bt BT_SEL 0     &bt BT_SEL 1     &bt BT_SEL 2     &bt BT_SEL 3     &bt BT_SEL 4                   &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &trans   &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp ASTERISK  &kp EQUAL
-&trans  &rgb_ug RGB_TOG  &rgb_ug RGB_EFR  &rgb_ug RGB_EFF  &rgb_ug RGB_BRD  &rgb_ug RGB_BRI  &kp C_MUTE                    &mmv MOVE_DOWN                   &trans   &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp DOT       &bt BT_CLR_ALL
-                                          &trans           &trans           &trans                                                                          &kp INS  &kp DEL       &trans
+&studio_adv  &kp N1           &kp N2           &kp N3           &kp N4           &kp N5                                         &mmv MOVE_UP                     &kp N6   &kp N7        &kp N8        &kp N9        &kp N0        &kp BSPC
+&bt BT_CLR  &bt BT_SEL 0     &bt BT_SEL 1     &bt BT_SEL 2     &bt BT_SEL 3     &bt BT_SEL 4                   &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &deb_inc   &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp ASTERISK  &kp EQUAL
+&trans  &rgb_ug RGB_TOG  &rgb_ug RGB_EFR  &rgb_ug RGB_EFF  &rgb_ug RGB_BRD  &rgb_ug RGB_BRI  &kp C_MUTE                    &mmv MOVE_DOWN                   &deb_dec   &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp DOT       &trans
+                                          &trans           &trans           &trans                                                                          &kp INS  &kp DEL       &bt BT_CLR_ALL
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
@@ -115,8 +115,8 @@
             display-name = "SYMBOL";
             bindings = <
 &kp GRAVE  &kp EXCL      &kp AT        &kp HASH   &kp DLLR   &kp PRCNT                            &mmv MOVE_UP                     &kp CARET  &kp AMPS   &kp ASTRK  &kp LPAR  &kp RPAR  &kp BSPC
-&trans     &bt BT_CLR    &mkp LCLK     &mkp MCLK  &mkp RCLK  &mkp MB4             &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &trans     &kp MINUS  &kp LBKT   &kp RBKT  &trans    &trans
-&kp LSHFT  &out OUT_USB  &out OUT_BLE  &none      &none      &mkp MB5   &trans                    &mmv MOVE_DOWN                   &kp UNDER  &kp EQUAL  &kp LBRC   &kp RBRC  &trans    &bt BT_CLR
+&trans     &trans        &mkp LCLK     &mkp MCLK  &mkp RCLK  &mkp MB4             &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &trans     &kp MINUS  &kp LBKT   &kp RBKT  &trans    &trans
+&kp LSHFT  &trans        &trans        &none      &none      &mkp MB5   &trans                    &mmv MOVE_DOWN                   &kp UNDER  &kp EQUAL  &kp LBRC   &kp RBRC  &trans    &trans
                                        &trans     &trans     &kp SPACE                                                             &kp RET    &trans     &trans
             >;
 
@@ -126,8 +126,8 @@
         FN {
             display-name = "Fn";
             bindings = <
-&sys_reset      &kp F1  &kp F2   &kp F3   &kp F4   &trans                                &mmv MOVE_UP                     &kp KP_NUMLOCK  &kp C_VOL_DN    &kp C_VOLUME_UP  &kp K_MUTE  &kp PRINTSCREEN       &trans
-&studio_unlock  &kp F5  &kp F6   &kp F7   &kp F8   &trans                &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &kp LEFT        &kp DOWN        &kp UP           &kp RIGHT   &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC
+&sys_reset      &kp F1  &kp F2   &kp F3   &kp F4   &out OUT_USB                        &mmv MOVE_UP                     &kp KP_NUMLOCK  &kp C_VOL_DN    &kp C_VOLUME_UP  &kp K_MUTE  &kp PRINTSCREEN       &trans
+&studio_unlock  &kp F5  &kp F6   &kp F7   &kp F8   &out OUT_BLE         &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &kp LEFT        &kp DOWN        &kp UP           &kp RIGHT   &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC
 &bootloader     &kp F9  &kp F10  &kp F11  &kp F12  &trans  &kp C_MUTE                    &mmv MOVE_DOWN                   &kp C_AC_HOME   &kp K_PREVIOUS  &kp K_NEXT       &kp END     &kp CAPSLOCK          &kp DELETE
                                  &trans   &trans   &trans                                                                 &trans          &trans          &trans
             >;

@@ -69,10 +69,16 @@ encoder (#36)**, specifically:
   Add the combo only if explicitly asked.
 - **Upstream 2026-12 additions (`studio_adv`, `deb_dec`, `deb_inc`):** keep
   upstream's `#include <behaviors/runtime_macro.dtsi>` / `runtime_tapdance.dtsi`
-  and the three behavior **definitions** (their C modules under `src/` compile
-  from the devicetree, guarded by `DT_HAS_COMPAT_STATUS_OKAY`), but do **not**
-  bind them: upstream puts them on default/number-layer positions that are
-  `&trans` in my layout. Bind only if explicitly asked.
+  and the three behavior definitions (their C modules under `src/` compile from
+  the devicetree). **Bound since 2026-12-25 at the owner's request**, Number layer
+  (hold Space): Esc position `&studio_adv`, Y `&deb_inc`, N `&deb_dec`.
+- **Dangerous actions never sit on modifier positions** (owner accidentally
+  unpairs Bluetooth while typing, 2026-12-25): with `lt` at 200 ms, a held
+  Space/Backspace/Enter rolls into the layer and the next Shift/Ctrl press fires
+  whatever sits there. `&bt BT_CLR` → Number layer Tab position (left of BT_SEL
+  0–4), `&bt BT_CLR_ALL` → Number layer right outer thumb, `&out OUT_USB` /
+  `OUT_BLE` → FN layer T / G positions. Keep Shift/Ctrl/Alt/Gui/Tab/Esc
+  positions `&trans` on the thumb-held layers.
 
 ## Sync procedure (re-apply customization on a new upstream)
 
@@ -183,7 +189,8 @@ re-download.
   re-render).
 - Keymap = my layout (verbatim) + upstream runtime-sensor-rotate encoder (#36)
   + upstream's 2026-12 includes and `studio_adv`/`deb_dec`/`deb_inc` definitions,
-  unbound. Soft-off keymap combo intentionally omitted (passive conf soft-off retained).
+  bound on the Number layer; BT-clear/output keys moved off Shift positions.
+  Soft-off keymap combo intentionally omitted (passive conf soft-off retained).
 - **Not yet flashed/verified by owner** (the 2026-08-08 sync was).
 - `upstream` remote configured; `patches/personal-customizations.patch` reusable
   for future syncs (see "Sync procedure").
