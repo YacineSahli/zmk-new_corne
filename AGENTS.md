@@ -140,26 +140,35 @@ The keyboard is a Corne ("eyelash") on **nice!nano v2** controllers with
 push (path-filter ignores `keymap-drawer/**`) and `workflow_dispatch`. Matrix
 (`build.yaml`, board id `nice_nano//zmk` = nice!nano v2):
 
-- `nice_nano_v2` + `eyelash_corne_right nice_view`
-- `nice_nano_v2` + `eyelash_corne_left nice_view` — studio-rpc-usb-uart snippet;
-  artifact named `eyelash_corne_studio_left` (enables live ZMK Studio editing)
-- `nice_nano_v2` + `settings_reset`
+- `nice_nano//zmk` (nice!nano v2) + `eyelash_corne_right nice_view` → `eyelash_corne_right nice_view-nice_nano__zmk-zmk.uf2`
+- `nice_nano//zmk` + `eyelash_corne_left nice_view` — studio-rpc-usb-uart snippet,
+  `CONFIG_ZMK_STUDIO=y` → `eyelash_corne_studio_left.uf2`. **The only left-half build**
+  (no plain `_left`): normal firmware plus ZMK Studio over USB.
+- `nice_nano//zmk` + `settings_reset` → `settings_reset-nice_nano__zmk-zmk.uf2`
 
 A green run uploads a single **`firmware`** artifact = zip of `.uf2` files.
 Downloads require a GitHub login; artifacts expire (~90 days).
 
-**To flash after a build/sync:**
+**To flash after a build/sync (done this way 2026-12-25, worked first time):**
 
-1. Download the `firmware` artifact from the latest **green** run (Actions tab).
-2. Unzip → `.uf2` files (left / right / studio_left / settings_reset).
-3. **Flash `settings_reset` to BOTH halves first** — clears stored settings,
-   **mandatory after the 2026-12 sync** (Zephyr 4.1 / ZMK `main+dya` jump;
-   upstream's README says reset-first). Double-tap reset → a USB drive
-   mounts → drag the `.uf2` onto it → it auto-reboots.
-4. Flash each half: double-tap reset → drag the matching `…_left` / `…_right`
-   `.uf2` onto the drive. Use the `…_studio_left` variant for the left only if
-   you want ZMK Studio over USB.
-5. Verify: encoder uses runtime-sensor-rotate (#36); personal layout intact.
+1. Download the `firmware` artifact from the latest **green** run:
+   `gh run download <run-id> -R YacineSahli/zmk-new_corne -n firmware -D <dir>`
+   (or the Actions tab; needs a GitHub login; artifacts expire ~90 days). The zip
+   holds exactly three `.uf2` files — the right one has a **space** in its name.
+2. **Unplug the TRRS cable** between the halves; flash one half at a time over a
+   **data** USB-C cable. Double-tap RST quickly → a `NICENANO` drive mounts (no
+   drive: single-tap RST, double-tap again, or another cable).
+3. **Flash `settings_reset` to BOTH halves first** — drag it onto the drive; the
+   drive vanishes on its own (auto-reboot). Clears settings and the keyboard's
+   Bluetooth bonds; **mandatory after the 2026-12 sync** (Zephyr 4.1 / ZMK `main+dya`).
+4. Drag `eyelash_corne_studio_left.uf2` to the left half and the `…_right…uf2` to the
+   right; wait for the drive to disappear before unplugging. Reconnect TRRS only
+   with both halves off USB.
+5. On the host: forget the old pairing (System Settings → Bluetooth), then hold
+   Space and tap a profile slot (Number layer, A–G = BT_SEL 0–4) and pair again.
+6. Verify: OLED status on both halves, typing, encoder = volume, hold Space →
+   Esc / Y / N (studio_adv, debounce ±), hold Enter → `;` / `'` brightness. Keys
+   double-typing at the 3 ms debounce → hold Space, tap Y (debounce +1 ms, saved).
 
 If a build goes red, the Actions log shows the devicetree error; fix, push,
 re-download.
@@ -184,13 +193,17 @@ re-download.
 ## Current state (as of 2026-12-25)
 
 - `main` synced to upstream `a741725193/zmk-new_corne` (`1efb660`) + personalization,
-  commit `e5dd2a7`; CI green on both workflows (Build ZMK firmware run
-  `51852414969`, `firmware` artifact expires 2027-03-25; Draw found nothing to
-  re-render).
+  commits `e5dd2a7` (sync) + `b3c75f4` (keymap); CI green on both workflows; the
+  flashed firmware is the `firmware` artifact of run `51857107030` (expires 2027-03-25).
 - Keymap = my layout (verbatim) + upstream runtime-sensor-rotate encoder (#36)
   + upstream's 2026-12 includes and `studio_adv`/`deb_dec`/`deb_inc` definitions,
   bound on the Number layer; BT-clear/output keys moved off Shift positions.
   Soft-off keymap combo intentionally omitted (passive conf soft-off retained).
-- **Not yet flashed/verified by owner** (the 2026-08-08 sync was).
+- **Flashed and verified by the owner 2026-12-25** (reset-first, re-paired): typing,
+  encoder, brightness keys work; Shift rolls no longer unpair Bluetooth.
+- `Fn + ; / '` (`C_BRIGHTNESS_*`) only reach the **built-in panel** through macOS — an
+  external monitor needs DDC/CI, which macOS does not speak. The VU34WCIP ultrawide is
+  driven on the Mac by Vorssaint (brightness keys + follow the pointer + extra dimming):
+  workstation-bootstrap `docs/macos/vorssaint.md`. Nothing to change in ZMK for that.
 - `upstream` remote configured; `patches/personal-customizations.patch` reusable
   for future syncs (see "Sync procedure").
