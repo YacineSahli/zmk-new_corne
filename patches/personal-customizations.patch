@@ -1,5 +1,5 @@
 diff --git a/config/eyelash_corne.keymap b/config/eyelash_corne.keymap
-index 57de634..edc88ba 100644
+index 57de634..7bfd231 100644
 --- a/config/eyelash_corne.keymap
 +++ b/config/eyelash_corne.keymap
 @@ -13,7 +13,21 @@
@@ -75,22 +75,35 @@ index 57de634..edc88ba 100644
          rsr_vol: rsr_vol {
              compatible = "zmk,behavior-runtime-sensor-rotate";
              #sensor-binding-cells = <0>;
-@@ -59,61 +84,52 @@
+@@ -57,14 +82,21 @@
+             #sensor-binding-cells = <0>;
+             tap-ms = <0>;
          };
-     };
+-    };
  
 -   combos {
 -        compatible = "zmk,combos";
--
++        rsr_desk: rsr_desk {
++            compatible = "zmk,behavior-runtime-sensor-rotate";
++            #sensor-binding-cells = <0>;
++            tap-ms = <5>;
++            cw-binding = <&kp LC(RIGHT)>;
++            ccw-binding = <&kp LC(LEFT)>;
++        };
+ 
 -        softoff {
 -            bindings = <&soft_off>;
 -            key-positions = <1 15 29>;
--        };
--    };
--
-     keymap {
-         compatible = "zmk,keymap";
++        rsr_bri: rsr_bri {
++            compatible = "zmk,behavior-runtime-sensor-rotate";
++            #sensor-binding-cells = <0>;
++            tap-ms = <5>;
++            cw-binding = <&kp C_BRIGHTNESS_INC>;
++            ccw-binding = <&kp C_BRIGHTNESS_DEC>;
+         };
+     };
  
+@@ -74,49 +106,49 @@
          default_layer {
              display-name = "QWERTY";
              bindings = <
@@ -138,7 +151,8 @@ index 57de634..edc88ba 100644
 +                                       &trans     &trans     &kp SPACE                                                             &kp RET    &trans     &trans
              >;
  
-             sensor-bindings = <&rsr_vol &rsr_trans>;
+-            sensor-bindings = <&rsr_vol &rsr_trans>;
++            sensor-bindings = <&rsr_desk &rsr_trans>;
          };
  
 -        layer_3 {
@@ -155,9 +169,13 @@ index 57de634..edc88ba 100644
 +                                 &trans   &trans   &trans                                                                 &trans          &trans          &trans
              >;
  
-             sensor-bindings = <&rsr_vol &rsr_trans>;
+-            sensor-bindings = <&rsr_vol &rsr_trans>;
++            sensor-bindings = <&rsr_bri &rsr_trans>;
+         };
+     };
+ };
 diff --git a/keymap-drawer/eyelash_corne.svg b/keymap-drawer/eyelash_corne.svg
-index 9843dff..5cb5867 100644
+index 9843dff..60f4710 100644
 --- a/keymap-drawer/eyelash_corne.svg
 +++ b/keymap-drawer/eyelash_corne.svg
 @@ -1,11 +1,20 @@
@@ -289,7 +307,7 @@ index 9843dff..5cb5867 100644
  <g transform="translate(632, 224) rotate(-24.0)" class="key keypos-45">
  <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
  <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
-@@ -532,19 +553,15 @@ rect.held, rect.combo.held {
+@@ -532,28 +553,24 @@ rect.held, rect.combo.held {
  <g transform="translate(695, 209) rotate(-12.0)" class="key keypos-46">
  <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
  <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
@@ -311,7 +329,32 @@ index 9843dff..5cb5867 100644
  </g>
  </g>
  <g transform="translate(40, 318)" class="layer-NUMBER">
-@@ -634,32 +651,31 @@ rect.held, rect.combo.held {
+ <text x="0" y="28" class="label" id="NUMBER">NUMBER:</text>
+ <g transform="translate(0, 56)">
+-<g transform="translate(28, 49)" class="key trans keypos-0">
+-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans side"/>
+-<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key trans"/>
+-<use href="#mdi:transfer" xlink:href="#mdi:transfer" x="-9" y="-13" height="18" width="18.0" class="key trans tap glyph mdi:transfer"/>
++<g transform="translate(28, 49)" class="key keypos-0">
++<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
++<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
++<text x="0" y="-4" class="key tap"><tspan style="font-size: 60%">&amp;studio_a…</tspan></text>
+ </g>
+ <g transform="translate(84, 49)" class="key keypos-1">
+ <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
+@@ -626,40 +643,39 @@ rect.held, rect.combo.held {
+ <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key backspace"/>
+ <use href="#mdi:backspace" xlink:href="#mdi:backspace" x="-9" y="-13" height="18" width="18.0" class="key backspace tap glyph mdi:backspace"/>
+ </g>
+-<g transform="translate(28, 105)" class="key trans keypos-13">
+-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans side"/>
+-<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key trans"/>
+-<use href="#mdi:transfer" xlink:href="#mdi:transfer" x="-9" y="-13" height="18" width="18.0" class="key trans tap glyph mdi:transfer"/>
++<g transform="translate(28, 105)" class="key keypos-13">
++<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
++<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
++<use href="#mdi:bluetooth-off" xlink:href="#mdi:bluetooth-off" x="-9" y="-13" height="18" width="18.0" class="key tap glyph mdi:bluetooth-off"/>
+ </g>
  <g transform="translate(84, 105)" class="key keypos-14">
  <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
  <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
@@ -350,18 +393,12 @@ index 9843dff..5cb5867 100644
  <use href="#mdi:bluetooth-connect" xlink:href="#mdi:bluetooth-connect" x="-8" y="-24" height="15" width="15.0" class="key shifted glyph mdi:bluetooth-connect"/>
  </g>
  <g transform="translate(490, 97)" class="key keypos-19">
-@@ -679,72 +695,75 @@ rect.held, rect.combo.held {
- <use href="#mdi:menu-right" xlink:href="#mdi:menu-right" x="-9" y="-13" height="18" width="18.0" class="key tap glyph mdi:menu-right"/>
- <use href="#mdi:mouse" xlink:href="#mdi:mouse" x="-8" y="-24" height="15" width="15.0" class="key shifted glyph mdi:mouse"/>
- </g>
--<g transform="translate(672, 97)" class="key keypos-22">
--<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
--<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
+@@ -682,69 +698,72 @@ rect.held, rect.combo.held {
+ <g transform="translate(672, 97)" class="key keypos-22">
+ <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
+ <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
 -<use href="#mdi:arrow-left-bold" xlink:href="#mdi:arrow-left-bold" x="-9" y="-13" height="18" width="18.0" class="key tap glyph mdi:arrow-left-bold"/>
-+<g transform="translate(672, 97)" class="key trans keypos-22">
-+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans side"/>
-+<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key trans"/>
-+<use href="#mdi:transfer" xlink:href="#mdi:transfer" x="-9" y="-13" height="18" width="18.0" class="key trans tap glyph mdi:transfer"/>
++<text x="0" y="-4" class="key tap"><tspan style="font-size: 75%">&amp;deb_inc</tspan></text>
  </g>
  <g transform="translate(728, 91)" class="key keypos-23">
  <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
@@ -449,20 +486,14 @@ index 9843dff..5cb5867 100644
  </text>
  </g>
  <g transform="translate(378, 153)" class="key keypos-34">
-@@ -758,50 +777,43 @@ rect.held, rect.combo.held {
- <use href="#mdi:menu-down" xlink:href="#mdi:menu-down" x="-9" y="-13" height="18" width="18.0" class="key tap glyph mdi:menu-down"/>
- <use href="#mdi:mouse" xlink:href="#mdi:mouse" x="-8" y="-24" height="15" width="15.0" class="key shifted glyph mdi:mouse"/>
- </g>
--<g transform="translate(672, 153)" class="key keypos-36">
--<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
--<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
+@@ -761,47 +780,38 @@ rect.held, rect.combo.held {
+ <g transform="translate(672, 153)" class="key keypos-36">
+ <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
+ <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
 -<text x="0" y="-4" class="key tap">
 -<tspan x="0" dy="-0.6em">RGB</tspan><tspan x="0" dy="1.2em">EFR</tspan>
 -</text>
-+<g transform="translate(672, 153)" class="key trans keypos-36">
-+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans side"/>
-+<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key trans"/>
-+<use href="#mdi:transfer" xlink:href="#mdi:transfer" x="-9" y="-13" height="18" width="18.0" class="key trans tap glyph mdi:transfer"/>
++<text x="0" y="-4" class="key tap"><tspan style="font-size: 75%">&amp;deb_dec</tspan></text>
  </g>
  <g transform="translate(728, 147)" class="key keypos-37">
  <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
@@ -495,13 +526,16 @@ index 9843dff..5cb5867 100644
 +<text x="0" y="-4" class="key tap">.</text>
 +<text x="0" y="-24" class="key shifted">&gt;</text>
  </g>
- <g transform="translate(952, 161)" class="key keypos-41">
- <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
- <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
- <text x="0" y="-4" class="key tap">
+-<g transform="translate(952, 161)" class="key keypos-41">
+-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
+-<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
+-<text x="0" y="-4" class="key tap">
 -<tspan x="0" dy="-0.6em">PG</tspan><tspan x="0" dy="1.2em">DN</tspan>
-+<tspan x="0" dy="-1.2em">BT</tspan><tspan x="0" dy="1.2em">CLR</tspan><tspan x="0" dy="1.2em">ALL</tspan>
- </text>
+-</text>
++<g transform="translate(952, 161)" class="key trans keypos-41">
++<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans side"/>
++<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key trans"/>
++<use href="#mdi:transfer" xlink:href="#mdi:transfer" x="-9" y="-13" height="18" width="18.0" class="key trans tap glyph mdi:transfer"/>
  </g>
 -<g transform="translate(224, 203)" class="key keypos-42">
 -<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
@@ -514,15 +548,26 @@ index 9843dff..5cb5867 100644
  </g>
  <g transform="translate(285, 209) rotate(12.0)" class="key held keypos-43">
  <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key held side"/>
-@@ -827,20 +839,16 @@ rect.held, rect.combo.held {
- <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key trans"/>
- <use href="#mdi:transfer" xlink:href="#mdi:transfer" x="-9" y="-13" height="18" width="18.0" class="key trans tap glyph mdi:transfer"/>
+@@ -822,25 +832,23 @@ rect.held, rect.combo.held {
+ <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
+ <use href="#mdi:backspace-reverse-outline" xlink:href="#mdi:backspace-reverse-outline" x="-9" y="-13" height="18" width="18.0" class="key tap glyph mdi:backspace-reverse-outline"/>
  </g>
+-<g transform="translate(756, 203)" class="key trans keypos-47">
+-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans side"/>
+-<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key trans"/>
+-<use href="#mdi:transfer" xlink:href="#mdi:transfer" x="-9" y="-13" height="18" width="18.0" class="key trans tap glyph mdi:transfer"/>
+-</g>
 -<g class="combo combopos-0">
 -<path d="M103,100 l-13,43" class="combo"/>
 -<rect rx="6" ry="6" x="89" y="87" width="28" height="26" class="combo"/>
 -<text x="103" y="100" class="combo tap"><tspan style="font-size: 67%">&amp;soft_off</tspan></text>
--</g>
++<g transform="translate(756, 203)" class="key keypos-47">
++<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
++<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
++<text x="0" y="-4" class="key tap">
++<tspan x="0" dy="-1.2em">BT</tspan><tspan x="0" dy="1.2em">CLR</tspan><tspan x="0" dy="1.2em">ALL</tspan>
++</text>
+ </g>
  </g>
  </g>
  <g transform="translate(40, 637)" class="layer-SYMBOL">
@@ -539,6 +584,21 @@ index 9843dff..5cb5867 100644
 +<text x="0" y="-24" class="key shifted">~</text>
  </g>
  <g transform="translate(84, 49)" class="key keypos-1">
+ <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
+@@ -908,10 +916,10 @@ rect.held, rect.combo.held {
+ <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key trans"/>
+ <use href="#mdi:transfer" xlink:href="#mdi:transfer" x="-9" y="-13" height="18" width="18.0" class="key trans tap glyph mdi:transfer"/>
+ </g>
+-<g transform="translate(84, 105)" class="key keypos-14">
+-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
+-<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
+-<use href="#mdi:bluetooth-off" xlink:href="#mdi:bluetooth-off" x="-9" y="-13" height="18" width="18.0" class="key tap glyph mdi:bluetooth-off"/>
++<g transform="translate(84, 105)" class="key trans keypos-14">
++<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans side"/>
++<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key trans"/>
++<use href="#mdi:transfer" xlink:href="#mdi:transfer" x="-9" y="-13" height="18" width="18.0" class="key trans tap glyph mdi:transfer"/>
+ </g>
+ <g transform="translate(140, 91)" class="key keypos-15">
  <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 @@ -952,17 +960,16 @@ rect.held, rect.combo.held {
  <use href="#mdi:menu-right" xlink:href="#mdi:menu-right" x="-9" y="-13" height="18" width="18.0" class="key tap glyph mdi:menu-right"/>
@@ -564,7 +624,7 @@ index 9843dff..5cb5867 100644
  </g>
  <g transform="translate(784, 84)" class="key keypos-24">
  <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
-@@ -976,23 +983,21 @@ rect.held, rect.combo.held {
+@@ -976,36 +983,30 @@ rect.held, rect.combo.held {
  <text x="0" y="-4" class="key tap">]</text>
  <text x="0" y="-24" class="key shifted">}</text>
  </g>
@@ -590,15 +650,34 @@ index 9843dff..5cb5867 100644
  <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key trans"/>
  <use href="#mdi:transfer" xlink:href="#mdi:transfer" x="-9" y="-13" height="18" width="18.0" class="key trans tap glyph mdi:transfer"/>
  </g>
+-<g transform="translate(84, 161)" class="key keypos-29">
 +<g transform="translate(28, 161)" class="key keypos-28">
-+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
-+<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
-+<use href="#mdi:apple-keyboard-shift" xlink:href="#mdi:apple-keyboard-shift" x="-9" y="-13" height="18" width="18.0" class="key tap glyph mdi:apple-keyboard-shift"/>
-+</g>
- <g transform="translate(84, 161)" class="key keypos-29">
  <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
  <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
-@@ -1043,7 +1048,8 @@ rect.held, rect.combo.held {
+-<text x="0" y="-4" class="key tap">
+-<tspan x="0" dy="-0.6em">OUT</tspan><tspan x="0" dy="1.2em">USB</tspan>
+-</text>
++<use href="#mdi:apple-keyboard-shift" xlink:href="#mdi:apple-keyboard-shift" x="-9" y="-13" height="18" width="18.0" class="key tap glyph mdi:apple-keyboard-shift"/>
+ </g>
+-<g transform="translate(140, 147)" class="key keypos-30">
+-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
+-<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
+-<text x="0" y="-4" class="key tap">
+-<tspan x="0" dy="-0.6em">OUT</tspan><tspan x="0" dy="1.2em">BLE</tspan>
+-</text>
++<g transform="translate(84, 161)" class="key trans keypos-29">
++<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans side"/>
++<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key trans"/>
++<use href="#mdi:transfer" xlink:href="#mdi:transfer" x="-9" y="-13" height="18" width="18.0" class="key trans tap glyph mdi:transfer"/>
++</g>
++<g transform="translate(140, 147)" class="key trans keypos-30">
++<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans side"/>
++<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key trans"/>
++<use href="#mdi:transfer" xlink:href="#mdi:transfer" x="-9" y="-13" height="18" width="18.0" class="key trans tap glyph mdi:transfer"/>
+ </g>
+ <g transform="translate(196, 140)" class="key none keypos-31">
+ <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key none side"/>
+@@ -1043,7 +1044,8 @@ rect.held, rect.combo.held {
  <g transform="translate(728, 147)" class="key keypos-37">
  <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
  <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
@@ -608,7 +687,7 @@ index 9843dff..5cb5867 100644
  </g>
  <g transform="translate(784, 140)" class="key keypos-38">
  <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
-@@ -1055,15 +1061,15 @@ rect.held, rect.combo.held {
+@@ -1055,15 +1057,15 @@ rect.held, rect.combo.held {
  <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
  <text x="0" y="-4" class="key tap">}</text>
  </g>
@@ -621,15 +700,18 @@ index 9843dff..5cb5867 100644
 +<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key trans"/>
 +<use href="#mdi:transfer" xlink:href="#mdi:transfer" x="-9" y="-13" height="18" width="18.0" class="key trans tap glyph mdi:transfer"/>
  </g>
- <g transform="translate(952, 161)" class="key keypos-41">
- <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
- <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
+-<g transform="translate(952, 161)" class="key keypos-41">
+-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
+-<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
 -<text x="0" y="-4" class="key tap">~</text>
-+<use href="#mdi:bluetooth-off" xlink:href="#mdi:bluetooth-off" x="-9" y="-13" height="18" width="18.0" class="key tap glyph mdi:bluetooth-off"/>
++<g transform="translate(952, 161)" class="key trans keypos-41">
++<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans side"/>
++<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key trans"/>
++<use href="#mdi:transfer" xlink:href="#mdi:transfer" x="-9" y="-13" height="18" width="18.0" class="key trans tap glyph mdi:transfer"/>
  </g>
  <g transform="translate(224, 203)" class="key trans keypos-42">
  <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans side"/>
-@@ -1094,20 +1100,15 @@ rect.held, rect.combo.held {
+@@ -1094,20 +1096,15 @@ rect.held, rect.combo.held {
  <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key trans"/>
  <use href="#mdi:transfer" xlink:href="#mdi:transfer" x="-9" y="-13" height="18" width="18.0" class="key trans tap glyph mdi:transfer"/>
  </g>
@@ -654,22 +736,18 @@ index 9843dff..5cb5867 100644
  </g>
  <g transform="translate(84, 49)" class="key keypos-1">
  <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
-@@ -1129,10 +1130,10 @@ rect.held, rect.combo.held {
+@@ -1132,7 +1129,9 @@ rect.held, rect.combo.held {
+ <g transform="translate(308, 41)" class="key keypos-5">
+ <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
  <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
- <text x="0" y="-4" class="key tap">F4</text>
- </g>
--<g transform="translate(308, 41)" class="key keypos-5">
--<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
--<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
 -<text x="0" y="-4" class="key tap">F5</text>
-+<g transform="translate(308, 41)" class="key trans keypos-5">
-+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans side"/>
-+<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key trans"/>
-+<use href="#mdi:transfer" xlink:href="#mdi:transfer" x="-9" y="-13" height="18" width="18.0" class="key trans tap glyph mdi:transfer"/>
++<text x="0" y="-4" class="key tap">
++<tspan x="0" dy="-0.6em">OUT</tspan><tspan x="0" dy="1.2em">USB</tspan>
++</text>
  </g>
  <g transform="translate(546, 41)" class="key keypos-6">
  <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
-@@ -1143,64 +1144,64 @@ rect.held, rect.combo.held {
+@@ -1143,63 +1142,65 @@ rect.held, rect.combo.held {
  <g transform="translate(672, 41)" class="key keypos-7">
  <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
  <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
@@ -745,19 +823,15 @@ index 9843dff..5cb5867 100644
 -<use href="#mdi:mouse-right-click-outline" xlink:href="#mdi:mouse-right-click-outline" x="-9" y="-13" height="18" width="18.0" class="key tap glyph mdi:mouse-right-click-outline"/>
 +<text x="0" y="-4" class="key tap">F8</text>
  </g>
--<g transform="translate(308, 97)" class="key keypos-18">
--<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
--<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
--<text x="0" y="-4" class="key tap">
+ <g transform="translate(308, 97)" class="key keypos-18">
+ <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
+ <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
+ <text x="0" y="-4" class="key tap">
 -<tspan x="0" dy="-0.6em">&amp;mkp</tspan><tspan x="0" dy="1.2em">MB4</tspan>
--</text>
-+<g transform="translate(308, 97)" class="key trans keypos-18">
-+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans side"/>
-+<rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key trans"/>
-+<use href="#mdi:transfer" xlink:href="#mdi:transfer" x="-9" y="-13" height="18" width="18.0" class="key trans tap glyph mdi:transfer"/>
++<tspan x="0" dy="-0.6em">OUT</tspan><tspan x="0" dy="1.2em">BLE</tspan>
+ </text>
  </g>
  <g transform="translate(490, 97)" class="key keypos-19">
- <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 @@ -1222,65 +1223,63 @@ rect.held, rect.combo.held {
  <g transform="translate(672, 97)" class="key keypos-22">
  <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
@@ -938,7 +1012,7 @@ index 9843dff..5cb5867 100644
  </g>
  </svg>
 diff --git a/keymap-drawer/eyelash_corne.yaml b/keymap-drawer/eyelash_corne.yaml
-index 4cf8090..5d26a5a 100644
+index 4cf8090..8c4da71 100644
 --- a/keymap-drawer/eyelash_corne.yaml
 +++ b/keymap-drawer/eyelash_corne.yaml
 @@ -1,7 +1,7 @@
@@ -961,7 +1035,7 @@ index 4cf8090..5d26a5a 100644
    - A
    - S
    - D
-@@ -29,25 +29,25 @@ layers:
+@@ -29,28 +29,28 @@ layers:
    - L
    - {t: ;, s: ':'}
    - {t: '''', s: '"'}
@@ -993,12 +1067,18 @@ index 4cf8090..5d26a5a 100644
 +  - {t: '$$mdi:backspace$$', h: SYMBOL}
    - $$mdi:apple-keyboard-option$$
    NUMBER:
-   - {t: '$$mdi:transfer$$', type: trans}
-@@ -64,42 +64,42 @@ layers:
+-  - {t: '$$mdi:transfer$$', type: trans}
++  - '&studio_adv'
+   - {t: '1', s: '!'}
+   - {t: '2', s: '@'}
+   - {t: '3', s: '#'}
+@@ -63,43 +63,43 @@ layers:
+   - {t: '9', s: (}
    - {t: '0', s: )}
    - {t: '$$mdi:backspace$$', type: backspace}
-   - {t: '$$mdi:transfer$$', type: trans}
+-  - {t: '$$mdi:transfer$$', type: trans}
 -  - BT CLR ALL
++  - $$mdi:bluetooth-off$$
    - {h: '1', s: '$$mdi:bluetooth-connect$$'}
    - {h: '2', s: '$$mdi:bluetooth-connect$$'}
    - {h: '3', s: '$$mdi:bluetooth-connect$$'}
@@ -1017,13 +1097,13 @@ index 4cf8090..5d26a5a 100644
 -  - RGB OFF
 -  - RGB ON
 -  - '&studio_adv'
-   - {t: '$$mdi:transfer$$', type: trans}
++  - '&deb_inc'
 +  - '4'
 +  - '5'
 +  - '6'
 +  - '*'
 +  - {t: '=', s: +}
-+  - {t: '$$mdi:transfer$$', type: trans}
+   - {t: '$$mdi:transfer$$', type: trans}
 +  - RGB TOG
 +  - RGB EFR
    - RGB EFF
@@ -1038,25 +1118,35 @@ index 4cf8090..5d26a5a 100644
 -  - END
 -  - PG DN
 -  - '&deb_inc'
-+  - {t: '$$mdi:transfer$$', type: trans}
++  - '&deb_dec'
 +  - '1'
 +  - '2'
 +  - '3'
 +  - {t: ., s: '>'}
-+  - BT CLR ALL
++  - {t: '$$mdi:transfer$$', type: trans}
 +  - {t: '$$mdi:transfer$$', type: trans}
    - {type: held}
    - {t: '$$mdi:transfer$$', type: trans}
    - INS
    - $$mdi:backspace-reverse-outline$$
-   - {t: '$$mdi:transfer$$', type: trans}
+-  - {t: '$$mdi:transfer$$', type: trans}
++  - BT CLR ALL
    SYMBOL:
 -  - {t: '$$mdi:transfer$$', type: trans}
 +  - {t: '`', s: '~'}
    - '!'
    - '@'
    - '#'
-@@ -121,13 +121,13 @@ layers:
+@@ -113,7 +113,7 @@ layers:
+   - )
+   - {t: '$$mdi:backspace$$', type: backspace}
+   - {t: '$$mdi:transfer$$', type: trans}
+-  - $$mdi:bluetooth-off$$
++  - {t: '$$mdi:transfer$$', type: trans}
+   - $$mdi:mouse-left-click-outline$$
+   - $$mdi:mouse-scroll-wheel$$
+   - $$mdi:mouse-right-click-outline$$
+@@ -121,26 +121,26 @@ layers:
    - {t: '$$mdi:menu-left$$', s: '$$mdi:mouse$$'}
    - $$mdi:mouse-left-click-outline$$
    - {t: '$$mdi:menu-right$$', s: '$$mdi:mouse$$'}
@@ -1068,12 +1158,15 @@ index 4cf8090..5d26a5a 100644
 -  - {t: \, s: '|'}
 -  - {t: '`', s: '~'}
    - {t: '$$mdi:transfer$$', type: trans}
+-  - OUT USB
+-  - OUT BLE
 +  - {t: '$$mdi:transfer$$', type: trans}
 +  - $$mdi:apple-keyboard-shift$$
-   - OUT USB
-   - OUT BLE
++  - {t: '$$mdi:transfer$$', type: trans}
++  - {t: '$$mdi:transfer$$', type: trans}
    - {t: '$$mdi:minus-circle-outline$$', type: none}
-@@ -136,11 +136,11 @@ layers:
+   - {t: '$$mdi:minus-circle-outline$$', type: none}
+   - '&mkp MB5'
    - {t: '$$mdi:transfer$$', type: trans}
    - {t: '$$mdi:menu-down$$', s: '$$mdi:mouse$$'}
    - _
@@ -1084,7 +1177,7 @@ index 4cf8090..5d26a5a 100644
 -  - '|'
 -  - '~'
 +  - {t: '$$mdi:transfer$$', type: trans}
-+  - $$mdi:bluetooth-off$$
++  - {t: '$$mdi:transfer$$', type: trans}
    - {t: '$$mdi:transfer$$', type: trans}
    - {t: '$$mdi:transfer$$', type: trans}
    - $$mdi:keyboard-space$$
@@ -1099,7 +1192,7 @@ index 4cf8090..5d26a5a 100644
    - F3
    - F4
 -  - F5
-+  - {t: '$$mdi:transfer$$', type: trans}
++  - OUT USB
    - {t: '$$mdi:menu-up$$', s: '$$mdi:mouse$$'}
 +  - KP NUMLOCK
 +  - $$mdi:volume-low$$
@@ -1116,11 +1209,12 @@ index 4cf8090..5d26a5a 100644
 -  - F10
 -  - F11
 -  - {t: '$$mdi:transfer$$', type: trans}
-   - {t: '$$mdi:transfer$$', type: trans}
+-  - {t: '$$mdi:transfer$$', type: trans}
 -  - $$mdi:mouse-left-click-outline$$
 -  - $$mdi:mouse-scroll-wheel$$
 -  - $$mdi:mouse-right-click-outline$$
 -  - '&mkp MB4'
++  - OUT BLE
    - {t: '$$mdi:menu-left$$', s: '$$mdi:mouse$$'}
    - $$mdi:mouse-left-click-outline$$
    - {t: '$$mdi:menu-right$$', s: '$$mdi:mouse$$'}

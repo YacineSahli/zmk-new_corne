@@ -82,6 +82,22 @@
             #sensor-binding-cells = <0>;
             tap-ms = <0>;
         };
+
+        rsr_desk: rsr_desk {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            tap-ms = <5>;
+            cw-binding = <&kp LC(RIGHT)>;
+            ccw-binding = <&kp LC(LEFT)>;
+        };
+
+        rsr_bri: rsr_bri {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            tap-ms = <5>;
+            cw-binding = <&kp C_BRIGHTNESS_INC>;
+            ccw-binding = <&kp C_BRIGHTNESS_DEC>;
+        };
     };
 
     keymap {
@@ -120,7 +136,7 @@
                                        &trans     &trans     &kp SPACE                                                             &kp RET    &trans     &trans
             >;
 
-            sensor-bindings = <&rsr_vol &rsr_trans>;
+            sensor-bindings = <&rsr_desk &rsr_trans>;
         };
 
         FN {
@@ -132,7 +148,7 @@
                                  &trans   &trans   &trans                                                                 &trans          &trans          &trans
             >;
 
-            sensor-bindings = <&rsr_vol &rsr_trans>;
+            sensor-bindings = <&rsr_bri &rsr_trans>;
         };
     };
 };

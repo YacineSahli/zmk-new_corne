@@ -59,8 +59,12 @@ encoder (#36)**, specifically:
   tuning (`&mmv_input_listener`, `&msc_input_listener`, `&msc{}`, `&mmv{}` with
   `zip_xy_scaler` / `zip_scroll_scaler`).
 - **Add from upstream (#36):** `#include <behaviors/runtime-sensor-rotate.dtsi>`
-  and the `rsr_vol` / `rsr_trans` behavior definitions; set every layer's
-  `sensor-bindings = <&rsr_vol &rsr_trans>;`.
+  and the `rsr_vol` / `rsr_trans` behavior definitions. Encoder bindings are
+  **per layer** (owner, 2026-12-25): default + Number `<&rsr_vol &rsr_trans>`;
+  Symbol (hold the middle right-thumb key) `<&rsr_desk …>` = Ctrl+←/→ = previous /
+  next macOS desktop; FN (hold the left right-thumb key) `<&rsr_bri …>` = brightness
+  down/up (through Vorssaint for the external display). Both `rsr_*` behaviors take
+  `<&kp …>` bindings, modified keys included (`<&kp LC(RIGHT)>`).
 - **Remove (replaced by #36):** my old `rgb_encoder`, `scroll_encoder`, and
   `inc_dec_kp` sensor bindings.
 - **Intentionally NOT added:** upstream's soft-off **keymap** combo (`&soft_off`
@@ -126,8 +130,8 @@ git diff upstream/main -- config/eyelash_corne.keymap \
   regenerates `keymap-drawer/*` on push. Committed renders are my layout (close
   match); CI refreshes them precisely.
 - Keymap sanity checks after edits: old encoder refs (`rgb_encoder` /
-  `scroll_encoder` / `inc_dec_kp`) must be 0; braces balanced; all 4 layers carry
-  `<&rsr_vol &rsr_trans>`.
+  `scroll_encoder` / `inc_dec_kp`) must be 0; braces balanced; every layer has a
+  `sensor-bindings` line (4 total: vol, vol, desk, bri).
 
 ## Firmware build & flashing
 
