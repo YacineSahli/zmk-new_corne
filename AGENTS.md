@@ -64,7 +64,8 @@ encoder (#36)**, specifically:
   Symbol (hold the middle right-thumb key) `<&rsr_desk …>` = Ctrl+←/→ = previous /
   next macOS desktop; FN (hold the left right-thumb key) `<&rsr_bri …>` = brightness
   down/up (through Vorssaint for the external display). Both `rsr_*` behaviors take
-  `<&kp …>` bindings, modified keys included (`<&kp LC(RIGHT)>`).
+  `<&kp …>` bindings, modified keys included (`<&kp LC(RIGHT)>`). **Hold ≥ 200 ms before
+  turning** (the `lt` tapping term): a turn before that lands on the default layer (volume).
 - **Remove (replaced by #36):** my old `rgb_encoder`, `scroll_encoder`, and
   `inc_dec_kp` sensor bindings.
 - **Intentionally NOT added:** upstream's soft-off **keymap** combo (`&soft_off`
@@ -177,6 +178,22 @@ Downloads require a GitHub login; artifacts expire (~90 days).
 If a build goes red, the Actions log shows the devicetree error; fix, push,
 re-download.
 
+### Flash wear & ZMK Studio
+
+- **Wear is a non-issue**: the nice!nano v2 (nRF52840) flash is rated 10,000 write/erase
+  cycles per page; one UF2 flash = one erase per firmware page. The settings area gets more
+  writes from daily use than firmware updates ever will.
+- **Studio is already enabled on the left half** (`CONFIG_ZMK_STUDIO=y`, locking off,
+  `studio-rpc-usb-uart`): https://zmk.studio/ in Chrome/Edge over USB — plug the left half,
+  press Fn + T (`OUT_USB`) if it is also paired over Bluetooth, edit live. The fork's DYA
+  Studio (studio.dya.cormoran.works) also works, over BLE too, and exposes the encoder
+  bindings, debounce, macros.
+- **A Studio-saved keymap overrides the compiled `.keymap` at boot** and survives a normal
+  firmware flash (it lives in the settings area) — only `settings_reset` or Studio's reset
+  removes it. Rule: Studio is for trying a layout; anything kept gets ported into
+  `config/eyelash_corne.keymap`, and the keyboard's Studio keymap is reset before flashing a
+  new CI build. `&studio_unlock` (Fn + Tab) is unused while locking is off.
+
 ## Pitfalls — DO NOT
 
 - **Do not linear-rebase `main` onto `upstream` commit-by-commit.** The two
@@ -205,6 +222,9 @@ re-download.
   Soft-off keymap combo intentionally omitted (passive conf soft-off retained).
 - **Flashed and verified by the owner 2026-12-25** (reset-first, re-paired): typing,
   encoder, brightness keys work; Shift rolls no longer unpair Bluetooth.
+- **Encoder-per-layer build `55a0439` (artifact run `51957369754`, expires ~2027-03-26) flashed
+  and verified by the owner 2026-12-26** (left + right only, no reset): hold Enter + turn =
+  brightness, hold Backspace + turn = desktops — "works well".
 - `Fn + ; / '` (`C_BRIGHTNESS_*`) only reach the **built-in panel** through macOS — an
   external monitor needs DDC/CI, which macOS does not speak. The VU34WCIP ultrawide is
   driven on the Mac by Vorssaint (brightness keys + follow the pointer + extra dimming):
